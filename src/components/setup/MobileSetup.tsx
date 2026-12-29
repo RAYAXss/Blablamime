@@ -66,16 +66,16 @@ export default function MobileSetup(props: SetupProps) {
     if (el) setTab(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  const panel = 'w-full shrink-0 snap-center overflow-y-auto overscroll-contain px-4 pt-6 pb-32';
+  const panel = 'w-full shrink-0 snap-center overflow-y-auto overscroll-contain px-4 pt-6 pb-6 short:pt-4 short:pb-4';
 
   return (
-    <div className="h-[100dvh] flex flex-col">
+    <div className="h-full flex flex-col">
       {showRules && <RulesModal onClose={() => setShowRules(false)} />}
 
       <div
         ref={scrollerRef}
         onScroll={onScroll}
-        className="flex-1 flex overflow-x-auto snap-x snap-mandatory no-scrollbar"
+        className="flex-1 min-h-0 flex overflow-x-auto snap-x snap-mandatory no-scrollbar"
       >
         {/* ── Partie ─────────────────────────────────────────── */}
         <section className={panel} aria-label="Réglages de la partie">
@@ -96,15 +96,15 @@ export default function MobileSetup(props: SetupProps) {
         </section>
 
         {/* ── Menu principal ─────────────────────────────────── */}
-        <section className={`${panel} [@media(max-height:740px)]:pb-24 flex flex-col items-center [justify-content:safe_center] text-center`} aria-label="Menu principal">
-          <h1 aria-label="Blablamime" className="title-pop text-6xl [@media(max-height:740px)]:text-5xl font-black leading-none mb-3">
-            <span className="block text-yellow-300 title-stroke">Blabla</span>
-            <span className="block text-white title-stroke">mime</span>
+        <section className={`${panel} flex flex-col items-center gap-5 short:gap-2.5 text-center`} aria-label="Menu principal">
+          <h1 aria-label="Blablamime" className="title-pop shrink-0 text-6xl short:text-4xl font-black leading-none">
+            <span className="block short:inline text-yellow-300 title-stroke">Blabla</span>
+            <span className="block short:inline text-white title-stroke">mime</span>
           </h1>
 
           <button
             onClick={() => goTo(0)}
-            className="shrink-0 w-full max-w-sm mb-5 [@media(max-height:740px)]:mb-3 bg-white/90 rounded-2xl px-4 py-3 text-left shadow-lg active:scale-[0.98] transition-transform"
+            className="shrink-0 w-full max-w-sm bg-white/90 rounded-2xl px-4 py-3 short:py-2 text-left shadow-lg active:scale-[0.98] transition-transform"
           >
             <span className="flex items-center justify-between gap-2 mb-1 font-bold text-gray-800">
               {unnamed ? 'Qui joue ?' : `${labels.size} joueurs`}
@@ -112,56 +112,62 @@ export default function MobileSetup(props: SetupProps) {
                 <Pencil size={14} /> {unnamed ? 'Ajouter les prénoms' : 'Modifier'}
               </span>
             </span>
-            {teams.map((t) => (
-              <span key={t.id} className="block truncate text-sm text-gray-700">
-                <strong>{t.name} :</strong> {t.players.map((p) => labels.get(p.id)).join(', ') || 'personne'}
-              </span>
-            ))}
+            <span className={`grid gap-x-3 ${teams.length > 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              {teams.map((t) => (
+                <span key={t.id} className="block truncate text-sm text-gray-700">
+                  <strong>{t.name} :</strong> {t.players.map((p) => labels.get(p.id)).join(', ') || 'personne'}
+                </span>
+              ))}
+            </span>
             <span className="block truncate text-xs text-gray-600 mt-1">
               {timePerPlayer} s par tour · {cards} cartes · {themes}
             </span>
           </button>
 
-          <div className="w-full max-w-sm mb-6 [@media(max-height:740px)]:mb-5">
-            <p className="text-white font-bold mb-2 drop-shadow">Difficulté</p>
+          <div className="shrink-0 w-full max-w-sm">
+            <p className="text-white font-bold mb-2 drop-shadow short:sr-only">Difficulté</p>
             <DifficultyPicker value={difficulty} onChange={setDifficulty} />
           </div>
 
-          <button
-            onClick={onPlay}
-            disabled={!ready}
-            className="play-pulse shrink-0 w-44 h-44 [@media(max-height:740px)]:w-32 [@media(max-height:740px)]:h-32 [@media(max-height:740px)]:text-2xl rounded-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-orange-400 text-blue-800 font-black text-3xl shadow-[0_12px_40px_rgba(37,99,235,0.5)] border-8 border-white/80 active:scale-95 transition-transform disabled:opacity-50 disabled:animate-none flex flex-col items-center justify-center"
-          >
-            <Play size={48} fill="currentColor" />
-            Jouer
-          </button>
+          {/* takes whatever height is left, so the menu fits any phone */}
+          <div className="flex-1 min-h-[5.5rem] w-full flex items-center justify-center">
+            <button
+              onClick={onPlay}
+              disabled={!ready}
+              className="play-pulse h-full max-h-44 aspect-square rounded-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-orange-400 text-blue-800 font-black text-3xl short:text-xl shadow-[0_12px_40px_rgba(37,99,235,0.5)] border-8 border-white/80 active:scale-95 transition-transform disabled:opacity-50 disabled:animate-none flex flex-col items-center justify-center"
+            >
+              <Play className="w-12 h-12 short:w-8 short:h-8" fill="currentColor" />
+              Jouer
+            </button>
+          </div>
           {!ready && (
-            <button onClick={() => goTo(0)} className="mt-4 text-white underline font-semibold drop-shadow">
+            <button onClick={() => goTo(0)} className="shrink-0 text-white underline font-semibold drop-shadow">
               Ajoute des joueurs dans l'onglet Équipes
             </button>
           )}
 
           <button
             onClick={() => setShowRules(true)}
-            className="mt-8 [@media(max-height:740px)]:mt-5 flex items-center gap-2 bg-white/90 text-blue-700 px-5 py-3 rounded-full font-bold shadow-lg active:scale-95 transition-transform"
+            className="shrink-0 flex items-center gap-2 bg-white/90 text-blue-700 px-5 py-3 short:py-2 rounded-full font-bold shadow-lg active:scale-95 transition-transform"
           >
             <BookOpen size={20} /> Règles du jeu
           </button>
-          <LegalLinks onOpen={onOpenPage} className="mt-4 w-fit mx-auto px-3 rounded-full bg-white/90 text-blue-700" />
+          <LegalLinks onOpen={onOpenPage} className="shrink-0 w-fit mx-auto px-3 rounded-full bg-white/90 text-blue-700" />
         </section>
 
         {/* ── Paramètres ─────────────────────────────────────── */}
         <section className={panel} aria-label="Paramètres">
           <PanelTitle>Paramètres</PanelTitle>
           <SoundSettings settings={appSettings} onChange={setAppSettings} />
-          <h3 className="text-lg font-bold text-white drop-shadow mt-6 mb-3">Mes données</h3>
-          <EraseDataButton onErase={onEraseData} />
+          <div className="mt-2.5">
+            <EraseDataButton onErase={onEraseData} />
+          </div>
           <LegalLinks onOpen={onOpenPage} className="mt-4 w-fit mx-auto px-3 rounded-full bg-white/90 text-blue-700" />
         </section>
       </div>
 
       <nav
-        className="fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur border-t border-gray-200 flex"
+        className="relative shrink-0 z-20 bg-white/95 backdrop-blur border-t border-gray-200 flex"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {TABS.map(({ label, icon: Icon }, i) => (

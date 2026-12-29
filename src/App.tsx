@@ -77,10 +77,6 @@ function App() {
     if (currentScreen === 'setup' && location.pathname !== '/') history.replaceState(null, '', '/');
   }, [currentScreen]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [currentScreen]);
-
   // Back outside a game returns to the menu (GameScreen handles Back itself)
   useEffect(() => {
     if (currentScreen === 'game') return;
@@ -161,7 +157,7 @@ function App() {
       <Suspense fallback={null}>
         <Background mode={currentScreen === 'game' ? 'game' : 'menu'} enabled={appSettings.animations} />
       </Suspense>
-      <div className="relative z-10">
+      <div key={currentScreen} className="app-screen relative z-10">
         {currentScreen === 'setup' && (
           <SetupScreen
             teams={setup.teams}

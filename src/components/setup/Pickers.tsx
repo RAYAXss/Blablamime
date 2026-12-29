@@ -29,7 +29,7 @@ function Segmented<T extends string | number>({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(o.value)}
-            className={`flex-1 py-3 px-2 rounded-xl font-bold transition-all duration-200 ${
+            className={`flex-1 py-3 short:py-2 px-2 rounded-xl font-bold transition-all duration-200 ${
               selected
                 ? 'bg-gradient-to-r from-sky-400 to-blue-600 text-white shadow-lg scale-[1.03]'
                 : 'text-gray-600 hover:bg-white'

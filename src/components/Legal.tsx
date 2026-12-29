@@ -232,7 +232,7 @@ export function LegalScreen({
   }, [page]);
 
   return (
-    <div className="min-h-screen p-4 md:py-8">
+    <div className="min-h-full p-4 md:py-8">
       <main className="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl p-5 md:p-8 space-y-7 text-gray-700 leading-relaxed">
         <header>
           <button onClick={onBack} className="flex items-center gap-2 py-2 mb-2 font-bold text-blue-700">

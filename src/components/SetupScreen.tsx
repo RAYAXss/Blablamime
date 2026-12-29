@@ -25,10 +25,10 @@ export interface SetupProps {
 export default function SetupScreen(props: SetupProps) {
   return (
     <>
-      <div className="md:hidden">
+      <div className="md:hidden h-full">
         <MobileSetup {...props} />
       </div>
-      <div className="hidden md:block">
+      <div className="hidden md:block h-full">
         <DesktopSetup {...props} />
       </div>
     </>

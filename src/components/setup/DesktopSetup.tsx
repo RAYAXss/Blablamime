@@ -46,7 +46,7 @@ export default function DesktopSetup(props: SetupProps) {
     <>
       {showRules && <RulesModal onClose={() => setShowRules(false)} />}
 
-      <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="min-h-full flex items-center justify-center p-4">
         <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-4xl w-full my-4">
           <div className="flex items-start justify-between mb-2 gap-3">
             <h1 className="title-pop text-5xl font-black bg-gradient-to-r from-yellow-500 to-blue-600 bg-clip-text text-transparent">

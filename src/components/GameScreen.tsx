@@ -146,7 +146,7 @@ function SwipeCard({ card, round, roundName, onSuccess, onSkip, disabled }: Swip
   }, [disabled, onSuccess, onSkip]);
 
   return (
-    <div className="flex flex-col gap-4 w-full">
+    <div className="flex-1 min-h-0 flex flex-col justify-center gap-4 w-full">
       {/* Card */}
       <div
         ref={cardRef}
@@ -154,7 +154,7 @@ function SwipeCard({ card, round, roundName, onSuccess, onSkip, disabled }: Swip
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative cursor-grab active:cursor-grabbing"
+        className="relative flex-1 min-h-0 max-h-[420px] cursor-grab active:cursor-grabbing"
         style={{
           willChange: 'transform, opacity',
           // Désactive toute sélection de texte (tous navigateurs)
@@ -197,14 +197,9 @@ function SwipeCard({ card, round, roundName, onSuccess, onSkip, disabled }: Swip
 
         {/* Card body */}
         <div
-          className="bg-white rounded-3xl shadow-2xl flex flex-col items-center justify-center p-6 sm:p-10"
-          style={{
-            minHeight: 'min(56vh, 420px)',
-            maxHeight: 'min(60vh, 460px)',
-            width: '100%',
-          }}
+          className="bg-white rounded-3xl shadow-2xl flex flex-col items-center justify-center p-6 sm:p-10 w-full h-full"
         >
-          <span className="text-xs font-semibold tracking-widest uppercase text-blue-600 bg-sky-50 px-4 py-1.5 rounded-full mb-6 sm:mb-8">
+          <span className="text-xs font-semibold tracking-widest uppercase text-blue-600 bg-sky-50 px-4 py-1.5 rounded-full mb-6 sm:mb-8 short:mb-4">
             Manche {round} · {roundName}
           </span>
           <h2
@@ -216,7 +211,7 @@ function SwipeCard({ card, round, roundName, onSuccess, onSkip, disabled }: Swip
           <p className="mt-4 text-sm font-semibold text-gray-600">
             {category.emoji} {category.label}
           </p>
-          <p className="mt-6 sm:mt-8 text-gray-500 text-xs sm:text-sm font-medium tracking-wide">
+          <p className="mt-6 sm:mt-8 short:mt-4 text-gray-500 text-xs sm:text-sm font-medium tracking-wide">
             ← Passer &nbsp;&nbsp;|&nbsp;&nbsp; Trouvé →
           </p>
         </div>
@@ -281,21 +276,6 @@ export default function GameScreen({ settings, initialState, onGameEnd, onQuit }
     window.addEventListener('popstate', onBack);
     return () => window.removeEventListener('popstate', onBack);
   }, []);
-
-  // ── Block body scroll while game is active ────────────────────────────────
-  useEffect(() => {
-    if (!isPlaying) {
-      document.body.style.overflow = '';
-      document.body.style.overscrollBehavior = '';
-      return;
-    }
-    document.body.style.overflow = 'hidden';
-    document.body.style.overscrollBehavior = 'none';
-    return () => {
-      document.body.style.overflow = '';
-      document.body.style.overscrollBehavior = '';
-    };
-  }, [isPlaying]);
 
   // countdown
   useEffect(() => {
@@ -408,7 +388,7 @@ export default function GameScreen({ settings, initialState, onGameEnd, onQuit }
   // ── Countdown ──
   if (countdown !== null) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="h-full flex items-center justify-center">
         <div className="text-white text-9xl font-bold animate-pulse">{countdown}</div>
       </div>
     );
@@ -417,10 +397,10 @@ export default function GameScreen({ settings, initialState, onGameEnd, onQuit }
   // ── Game ──
   return (
     <div
-      className="min-h-screen p-3 sm:p-4 pt-14 sm:pt-14 flex flex-col"
+      className="h-full p-3 sm:p-4 pt-14 sm:pt-14 flex flex-col"
       style={{ overscrollBehavior: 'none', touchAction: 'none' }}
     >
-      <div className="max-w-2xl mx-auto w-full flex flex-col flex-1 gap-3 sm:gap-4">
+      <div className="max-w-2xl mx-auto w-full flex flex-col flex-1 min-h-0 gap-3 sm:gap-4">
 
         {/* Header */}
         <div className="bg-white/90 backdrop-blur rounded-2xl shadow-lg px-4 sm:px-5 py-3">
@@ -479,9 +459,9 @@ export default function GameScreen({ settings, initialState, onGameEnd, onQuit }
         </div>
 
         {/* Card area */}
-        <div className="flex-1 flex flex-col items-center justify-center">
+        <div className="flex-1 min-h-0 flex flex-col items-center justify-center">
           {currentCard ? (
-            <div className="w-full max-w-sm mx-auto">
+            <div className="flex-1 min-h-0 w-full max-w-sm mx-auto flex flex-col">
               <SwipeCard
                 key={swipes}
                 card={currentCard}

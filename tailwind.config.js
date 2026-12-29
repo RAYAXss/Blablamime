@@ -4,5 +4,8 @@ export default {
   theme: {
     extend: {},
   },
-  plugins: [],
+  plugins: [
+    // small phones, or browser bars taking space: screens tighten up so nothing scrolls
+    ({ addVariant }) => addVariant('short', '@media (max-height: 740px)'),
+  ],
 };

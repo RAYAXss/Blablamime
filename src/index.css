@@ -4,8 +4,11 @@
 
 body {
   background: linear-gradient(160deg, #facc15 0%, #38bdf8 45%, #1d4ed8 100%) fixed;
-  min-height: 100vh;
 }
+
+/* the page itself never scrolls (100vh would hide behind mobile browser bars); see .app-screen */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.app-screen { height: 100vh; height: 100dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
